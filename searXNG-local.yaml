@@ -1,0 +1,28 @@
+name: searXNG-local
+protocol: mcp
+endpoint:
+  args:
+  - /path/to/workspaces/default/scripts/mcp_searxng_local.py
+  command: /app/venv/bin/python3
+  env:
+    SEARXNG_URL: http://127.0.0.1:9090
+  transport: stdio
+credentials: {}
+config:
+  description: 本地 SearXNG MCP 搜索 - 后端由 supervisor 管理,无速率限制
+  display_name: searXNG-local
+  tools: null
+enabled: true
+policy:
+  default_effect: allow
+  rules:
+  - subject: '*'
+    effect: allow
+    target:
+      kind: tool
+      name: web_search
+    principal:
+      source_type: '*'
+      source_value: '*'
+      subject_type: '*'
+      subject_value: '*'
